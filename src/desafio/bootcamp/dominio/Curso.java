@@ -1,14 +1,25 @@
 package desafio.bootcamp.dominio;
 
+import java.util.HashSet;
+import java.util.Set;
+
 public class Curso extends Conteudo {
 
     private int cargaHoraria;
+    private Set<Dev> devsInscritos = new HashSet<>();
 
     public Curso(String titulo, int cargaHoraria) {
-        super(titulo);
+        this.titulo = titulo;
         this.cargaHoraria = cargaHoraria;
     }
 
+    public Set<Dev> getDevsInscritos() {
+        return devsInscritos;
+    }
+
+    public void setDevsInscritos(Set<Dev> devsInscritos) {
+        this.devsInscritos = devsInscritos;
+    }
 
     public int getCargaHoraria() {
         return cargaHoraria;
@@ -20,9 +31,10 @@ public class Curso extends Conteudo {
 
     @Override
     public String toString() {
-        return "Curso{" +
-                "titulo='" + titulo + '\'' +
-                ", cargaHoraria=" + cargaHoraria +
+        return "Curso {" +
+                "titulo='" + getTitulo() + '\'' +
+                ", descricao='" + getDescricao() + '\'' +
+                ", cargaHoraria=" + cargaHoraria + "h" +
                 '}';
     }
 

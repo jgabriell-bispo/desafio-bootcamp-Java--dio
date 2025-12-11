@@ -1,17 +1,13 @@
 package desafio.bootcamp.dominio;
 
-public abstract class Conteudo {
+public class Conteudo implements CalcularXp{
 
     protected String titulo;
     protected String descricao;
 
     protected static final int XP_PADRAO = 10;
 
-    public Conteudo(String titulo) {
-        this.titulo = titulo;
-    }
 
-    public abstract int cacularXp();
 
     public String getTitulo() {
         return titulo;
@@ -27,5 +23,10 @@ public abstract class Conteudo {
 
     public void setDescricao(String descricao) {
         this.descricao = descricao;
+    }
+
+    @Override
+    public int cacularXp() {
+        return 0;
     }
 }

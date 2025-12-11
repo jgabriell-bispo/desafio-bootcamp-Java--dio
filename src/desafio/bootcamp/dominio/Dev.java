@@ -1,16 +1,16 @@
 package desafio.bootcamp.dominio;
 
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 
-public class Dev {
+public class Dev  {
     private String nome;
     private int idade;
     private Set<Conteudo> conteudosInscritos = new LinkedHashSet<>();
     private Set<Conteudo> conteudosConcluidos = new LinkedHashSet<>();
-
 
     public Dev() {
     }
@@ -20,9 +20,14 @@ public class Dev {
         this.idade = idade;
     }
 
-    public void inscreverBootcamp(Boootcamp boootcamp) {
-        this.conteudosInscritos.addAll(boootcamp.getConteudos());
-        boootcamp.getDevsInscritos().add(this);
+    public void incricaoConteudos(Conteudo conteudo) {
+        if(conteudo instanceof Bootcamp){
+            Bootcamp bootcamp = (Bootcamp) conteudo;
+            this.conteudosInscritos.addAll(bootcamp.getConteudos());
+            bootcamp.getDevsInscritos().add(this);
+        } else if(conteudo instanceof Curso){
+            this.conteudosInscritos.add(conteudo);
+        }
     }
 
     public void progredir() {
@@ -77,11 +82,19 @@ public class Dev {
 
     @Override
     public String toString() {
-        return "Dev{" +
+        List<String> nomesInscritos = this.conteudosInscritos.stream()
+                .map(Conteudo::getTitulo)
+                .toList();
+
+        List<String> nomesConcluidos = this.conteudosConcluidos.stream()
+                .map(Conteudo::getTitulo)
+                .toList();
+
+        return "Dev {" +
                 "nome='" + nome + '\'' +
-                ", idade=" + idade +
-                ", conteudosInscritos=" + conteudosInscritos +
-                ", conteudosConcluidos=" + conteudosConcluidos +
+                ", xpTotal=" + cacularTotalXp() +
+                ", inscritos=" + nomesInscritos +
+                ", concluidos=" + nomesConcluidos +
                 '}';
     }
 
